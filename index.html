@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sudu 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  text-align: center;
+}
+
+#startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.startBtn {
+  background: white;
+  color: #ff4b5c;
+  padding: 15px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#mainContent { display: none; }
+
+.gallery img {
+  width: 90%;
+  max-width: 300px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+.btn {
+  background: white;
+  color: #ff4b5c;
+  padding: 12px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h1>💌 A Surprise for You</h1>
+  <p>Only for Sudu 😌</p>
+  <div class="startBtn" onclick="startSite()">Tap to Open 💖</div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="mainContent">
+
+<section>
+<h1>⏳ Countdown</h1>
+<p id="countdown"></p>
+</section>
+
+<script>
+const birthday = new Date("June 11, 2026 00:00:00").getTime();
+
+setInterval(function() {
+  const now = new Date().getTime();
+  const d = birthday - now;
+
+  const days = Math.floor(d/(1000*60*60*24));
+  const hours = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((d%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((d%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+  days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+
+  if (d < 0) {
+    document.getElementById("countdown").innerHTML =
+    "🎉 IT'S YOUR BIRTHDAY SUDU 💖🎂";
+  }
+}, 1000);
+
+function startSite() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("mainContent").style.display = "block";
+  document.getElementById("music").play();
+}
+
+function showMessage(){
+  document.getElementById("secret").style.display="block";
+}
+</script>
+
+<section>
+<h1>Happy Birthday Sudu 🎂💖</h1>
+<img src="IMG-20260610-WA0005.jpg" style="width:90%; max-width:350px; border-radius:20px;">
+</section>
+
+<section>
+<h1>📸 Memories</h1>
+<div class="gallery">
+<img src="IMG-20250406-WA0014.jpg">
+<img src="IMG-20251123-WA0026.jpg">
+<img src="IMG-20251123-WA0027.jpg">
+<img src="IMG-20251223-WA0020.jpg">
+<img src="IMG-20251223-WA0023.jpg">
+</div>
+</section>
+
+<section>
+<h1>🎁 Final</h1>
+<div class="btn" onclick="showMessage()">Click Me 😏</div>
+<p id="secret" class="hidden">I’ll never let you go 💖</p>
+</section>
+
+</div>
+
+</body>
+  </html>
